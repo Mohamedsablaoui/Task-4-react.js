@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Revenue Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Orders Revenue Analysis</h1>
+            <p class="subtitle">EU Customers • PAID Orders • Last 30 Days</p>
+        </header>
+
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="days">Days Range:</label>
+                    <input type="number" id="days" value="30" min="1" max="365">
+                </div>
+                <div class="filter-group">
+                    <label for="topN">Show Top:</label>
+                    <select id="topN">
+                        <option value="5">Top 5</option>
+                        <option value="10" selected>Top 10</option>
+                        <option value="15">Top 15</option>
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <button onclick="analyzeOrders()">🔍 Analyze Orders</button>
+            </div>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <div class="results-header">
+                <h2>Revenue Analysis Results</h2>
+            </div>
+            <div class="summary" id="summary"></div>
+            <div id="tableContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
